@@ -1,0 +1,1626 @@
+======================================================================
+КОНФИГУРАЦИИ УСТРОЙСТВ — LR16
+======================================================================
+
+======================================================================
+  Устройство: AC  |  Источник: vrpcfg.zip → vrpcfg.cfg
+======================================================================
+[V200R007C10SPC300]
+#
+ sysname AC
+#
+ set memory-usage threshold 0
+#
+ssl renegotiation-rate 1 
+#
+vlan batch 30 99 to 100
+#
+authentication-profile name default_authen_profile
+authentication-profile name dot1x_authen_profile
+authentication-profile name mac_authen_profile
+authentication-profile name portal_authen_profile
+authentication-profile name macportal_authen_profile
+#
+dhcp enable
+#
+diffserv domain default
+#
+radius-server template default
+#
+pki realm default
+ rsa local-key-pair default
+ enrollment self-signed
+#
+ike proposal default
+ encryption-algorithm aes-256 
+ dh group14 
+ authentication-algorithm sha2-256 
+ authentication-method pre-share
+ integrity-algorithm hmac-sha2-256 
+ prf hmac-sha2-256 
+#
+free-rule-template name default_free_rule
+#
+portal-access-profile name portal_access_profile
+#
+ip pool ap-pool
+ gateway-list 192.168.100.254 
+ network 192.168.100.0 mask 255.255.255.0 
+ excluded-ip-address 192.168.100.240 192.168.100.253 
+ dns-list 8.8.8.8 
+#
+ip pool sta-pool
+ gateway-list 192.168.30.254 
+ network 192.168.30.0 mask 255.255.255.0 
+ excluded-ip-address 192.168.30.240 192.168.30.253 
+ dns-list 8.8.8.8 
+#
+aaa
+ authentication-scheme default
+ authentication-scheme radius
+  authentication-mode radius
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+  authentication-scheme radius
+  radius-server default
+ domain default_admin
+  authentication-scheme default
+ local-user admin password irreversible-cipher $1a$gS_EYfzE8V$Gd=7,b!XY:MSQm.%On`@J5S/T,\x/%O00PGV[1,5$
+ local-user admin privilege level 15
+ local-user admin service-type http
+#
+interface Vlanif30
+ ip address 192.168.30.254 255.255.255.0
+ dhcp select global
+#
+interface Vlanif99
+ ip address 192.168.99.30 255.255.255.0
+#
+interface Vlanif100
+ ip address 192.168.100.254 255.255.255.0
+ dhcp select global
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface GigabitEthernet0/0/3
+#
+interface GigabitEthernet0/0/4
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+ undo negotiation auto
+ duplex half
+#
+interface GigabitEthernet0/0/8
+ undo negotiation auto
+ duplex half
+#
+interface NULL0
+#
+ snmp-agent local-engineid 800007DB03000000000000
+ snmp-agent 
+#
+ssh server secure-algorithms cipher aes256_ctr aes128_ctr
+ssh server key-exchange dh_group14_sha1
+ssh client secure-algorithms cipher aes256_ctr aes128_ctr
+ssh client secure-algorithms hmac sha2_256
+ssh client key-exchange dh_group14_sha1
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+capwap source interface vlanif30
+#
+user-interface con 0
+ authentication-mode password
+user-interface vty 0 4
+ protocol inbound all
+user-interface vty 16 20
+ protocol inbound all
+#
+wlan
+ traffic-profile name default
+ security-profile name default
+ security-profile name HCIA-WLAN
+  security wpa-wpa2 psk pass-phrase %^%#q-~GE&k,H+`~ToT6A\t0I.U{:`(}U7y7(d+o>omF%^%# aes
+ security-profile name default-wds
+ security-profile name default-mesh
+ ssid-profile name default
+ ssid-profile name HCIA-WLAN
+  ssid HCIA-WLAN
+ vap-profile name default
+ vap-profile name HCIA-WLAN
+  service-vlan vlan-id 30
+  ssid-profile HCIA-WLAN
+  security-profile HCIA-WLAN
+ wds-profile name default
+ mesh-handover-profile name default
+ mesh-profile name default
+ regulatory-domain-profile name default
+ air-scan-profile name default
+ rrm-profile name default
+ radio-2g-profile name default
+ radio-5g-profile name default
+ wids-spoof-profile name default
+ wids-profile name default
+ wireless-access-specification
+ ap-system-profile name default
+ port-link-profile name default
+ wired-port-profile name default
+ serial-profile name preset-enjoyor-toeap 
+ ap-group name default
+ ap-group name ap-group1
+  radio 0
+   vap-profile HCIA-WLAN wlan 1
+  radio 1
+   vap-profile HCIA-WLAN wlan 1
+ ap-id 0 type-id 56 ap-mac 00e0-fc29-4d80 ap-sn 2102354483102263340E
+  ap-name AP0
+  ap-group ap-group1
+ provision-ap
+#
+dot1x-access-profile name dot1x_access_profile
+#
+mac-access-profile name mac_access_profile
+#
+return
+
+======================================================================
+  Устройство: AR1  |  Источник: vrpcfg.zip → vrpcfg.cfg
+======================================================================
+[V200R003C00]
+#
+ sysname AR1
+#
+ snmp-agent local-engineid 800007DB03000000000000
+ snmp-agent 
+#
+ clock timezone China-Standard-Time minus 08:00:00
+#
+portal local-server load flash:/portalpage.zip
+#
+ drop illegal-mac alarm
+#
+ wlan ac-global carrier id other ac id 0
+#
+ set cpu-usage threshold 80 restore 75
+#
+acl number 2000  
+ rule 5 permit 
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password cipher %$%$zz&860h"BO/[d+~xM0FN)"nv%$%$
+ local-user admin privilege level 15
+ local-user admin service-type ssh
+#
+firewall zone Local
+ priority 15
+#
+interface GigabitEthernet0/0/0
+ description To_IPS
+ ip address 100.0.0.2 255.255.255.252 
+ nat outbound 2000
+#
+interface GigabitEthernet0/0/1
+ description To_AR2
+ ip address 10.0.12.1 255.255.255.252 
+#
+interface GigabitEthernet0/0/2
+ description To_AR3
+ ip address 10.0.13.1 255.255.255.252 
+#
+interface NULL0
+#
+interface LoopBack0
+ ip address 1.1.1.1 255.255.255.255 
+#
+ospf 1 router-id 1.1.1.1 
+ default-route-advertise always
+ area 0.0.0.0 
+  network 1.1.1.1 0.0.0.0 
+  network 10.0.12.0 0.0.0.3 
+  network 10.0.13.0 0.0.0.3 
+#
+ stelnet server enable 
+#
+ip route-static 0.0.0.0 0.0.0.0 100.0.0.1
+#
+user-interface con 0
+ authentication-mode password
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+user-interface vty 16 20
+#
+wlan ac
+#
+return
+
+======================================================================
+  Устройство: AR2  |  Источник: vrpcfg.zip → vrpcfg.cfg
+======================================================================
+[V200R003C00]
+#
+ sysname AR2
+#
+ snmp-agent local-engineid 800007DB03000000000000
+ snmp-agent 
+#
+ clock timezone China-Standard-Time minus 08:00:00
+#
+portal local-server load flash:/portalpage.zip
+#
+ drop illegal-mac alarm
+#
+ wlan ac-global carrier id other ac id 0
+#
+ set cpu-usage threshold 80 restore 75
+#
+dhcp enable
+#
+ip pool vlan10
+ gateway-list 192.168.10.254 
+ network 192.168.10.0 mask 255.255.255.0 
+ excluded-ip-address 192.168.10.1 192.168.10.20 
+ dns-list 8.8.8.8 
+#
+ip pool vlan20
+ gateway-list 192.168.20.254 
+ network 192.168.20.0 mask 255.255.255.0 
+ excluded-ip-address 192.168.20.1 192.168.20.20 
+ dns-list 8.8.8.8 
+#
+ip pool vlan30
+ gateway-list 192.168.30.254 
+ network 192.168.30.0 mask 255.255.255.0 
+ excluded-ip-address 192.168.30.1 192.168.30.20 
+ dns-list 8.8.8.8 
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password cipher %$%$3)]=CPHPVSTlxmA#A]:M)0("%$%$
+ local-user admin privilege level 15
+ local-user admin service-type ssh
+#
+firewall zone Local
+ priority 15
+#
+interface GigabitEthernet0/0/0
+ description To-AR1
+ ip address 10.0.12.2 255.255.255.252 
+#
+interface GigabitEthernet0/0/1
+#
+interface GigabitEthernet0/0/1.10
+ dot1q termination vid 10
+ ip address 192.168.10.1 255.255.255.0 
+ vrrp vrid 10 virtual-ip 192.168.10.254
+ vrrp vrid 10 priority 120
+ arp broadcast enable
+ dhcp select global
+#
+interface GigabitEthernet0/0/1.20
+ dot1q termination vid 20
+ ip address 192.168.20.1 255.255.255.0 
+ vrrp vrid 20 virtual-ip 192.168.20.254
+ vrrp vrid 20 priority 120
+ arp broadcast enable
+ dhcp select global
+#
+interface GigabitEthernet0/0/1.30
+ dot1q termination vid 30
+ ip address 192.168.30.1 255.255.255.0 
+ vrrp vrid 30 virtual-ip 192.168.30.254
+ vrrp vrid 30 priority 120
+ arp broadcast enable
+ dhcp select global
+#
+interface GigabitEthernet0/0/1.99
+ dot1q termination vid 99
+ ip address 192.168.99.1 255.255.255.0 
+ arp broadcast enable
+#
+interface GigabitEthernet0/0/2
+#
+interface NULL0
+#
+interface LoopBack0
+ ip address 2.2.2.2 255.255.255.255 
+#
+ospf 1 router-id 2.2.2.2 
+ area 0.0.0.0 
+  network 2.2.2.2 0.0.0.0 
+  network 10.0.12.0 0.0.0.3 
+  network 192.168.10.0 0.0.0.255 
+  network 192.168.20.0 0.0.0.255 
+  network 192.168.30.0 0.0.0.255 
+  network 192.168.99.0 0.0.0.255 
+#
+ stelnet server enable 
+#
+user-interface con 0
+ authentication-mode password
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+user-interface vty 16 20
+#
+wlan ac
+#
+return
+
+======================================================================
+  Устройство: AR3  |  Источник: vrpcfg.zip → vrpcfg.cfg
+======================================================================
+[V200R003C00]
+#
+ sysname AR3
+#
+ snmp-agent local-engineid 800007DB03000000000000
+ snmp-agent 
+#
+ clock timezone China-Standard-Time minus 08:00:00
+#
+portal local-server load flash:/portalpage.zip
+#
+ drop illegal-mac alarm
+#
+ wlan ac-global carrier id other ac id 0
+#
+ set cpu-usage threshold 80 restore 75
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password cipher %$%$`!;MS6j]@<U9L>+n516()9,s%$%$
+ local-user admin privilege level 15
+ local-user admin service-type ssh
+#
+firewall zone Local
+ priority 15
+#
+interface GigabitEthernet0/0/0
+ description To-AR1
+ ip address 10.0.13.2 255.255.255.252 
+#
+interface GigabitEthernet0/0/1
+#
+interface GigabitEthernet0/0/1.10
+ dot1q termination vid 10
+ ip address 192.168.10.2 255.255.255.0 
+ vrrp vrid 10 virtual-ip 192.168.10.254
+ arp broadcast enable
+#
+interface GigabitEthernet0/0/1.20
+ dot1q termination vid 20
+ ip address 192.168.20.2 255.255.255.0 
+ vrrp vrid 20 virtual-ip 192.168.20.254
+ arp broadcast enable
+#
+interface GigabitEthernet0/0/1.30
+ dot1q termination vid 30
+ ip address 192.168.30.2 255.255.255.0 
+ vrrp vrid 30 virtual-ip 192.168.30.254
+ arp broadcast enable
+#
+interface GigabitEthernet0/0/1.99
+ dot1q termination vid 99
+ ip address 192.168.99.2 255.255.255.0 
+ arp broadcast enable
+#
+interface GigabitEthernet0/0/2
+#
+interface NULL0
+#
+interface LoopBack0
+ ip address 3.3.3.3 255.255.255.255 
+#
+ospf 1 router-id 3.3.3.3 
+ area 0.0.0.0 
+  network 3.3.3.3 0.0.0.0 
+  network 10.0.13.0 0.0.0.3 
+  network 192.168.10.0 0.0.0.255 
+  network 192.168.20.0 0.0.0.255 
+  network 192.168.30.0 0.0.0.255 
+  network 192.168.99.0 0.0.0.255 
+#
+ stelnet server enable 
+#
+user-interface con 0
+ authentication-mode password
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+user-interface vty 16 20
+#
+wlan ac
+#
+return
+
+======================================================================
+  Устройство: LSW1  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW1
+#
+vlan batch 10 20 30 99
+#
+stp mode rstp
+stp instance 0 root primary
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.11 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 30 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 30 99
+#
+interface GigabitEthernet0/0/2
+ eth-trunk 1
+#
+interface GigabitEthernet0/0/3
+ eth-trunk 1
+#
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/5
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/6
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/7
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+#
+interface GigabitEthernet0/0/24
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.1
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW10  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW10
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.20 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Ethernet0/0/1
+ port link-type access
+ port default vlan 20
+#
+interface Ethernet0/0/2
+ port link-type access
+ port default vlan 20
+#
+interface Ethernet0/0/3
+#
+interface Ethernet0/0/4
+#
+interface Ethernet0/0/5
+#
+interface Ethernet0/0/6
+#
+interface Ethernet0/0/7
+#
+interface Ethernet0/0/8
+#
+interface Ethernet0/0/9
+#
+interface Ethernet0/0/10
+#
+interface Ethernet0/0/11
+#
+interface Ethernet0/0/12
+#
+interface Ethernet0/0/13
+#
+interface Ethernet0/0/14
+#
+interface Ethernet0/0/15
+#
+interface Ethernet0/0/16
+#
+interface Ethernet0/0/17
+#
+interface Ethernet0/0/18
+#
+interface Ethernet0/0/19
+#
+interface Ethernet0/0/20
+#
+interface Ethernet0/0/21
+#
+interface Ethernet0/0/22
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 20 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 20 99
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW11  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW11
+#
+vlan batch 30 99 to 100
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.21 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Ethernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface Ethernet0/0/2
+ port link-type access
+ port default vlan 30
+#
+interface Ethernet0/0/3
+ port link-type access
+ port default vlan 30
+#
+interface Ethernet0/0/4
+ port link-type trunk
+ port trunk pvid vlan 100
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface Ethernet0/0/5
+#
+interface Ethernet0/0/6
+#
+interface Ethernet0/0/7
+#
+interface Ethernet0/0/8
+#
+interface Ethernet0/0/9
+#
+interface Ethernet0/0/10
+#
+interface Ethernet0/0/11
+#
+interface Ethernet0/0/12
+#
+interface Ethernet0/0/13
+#
+interface Ethernet0/0/14
+#
+interface Ethernet0/0/15
+#
+interface Ethernet0/0/16
+#
+interface Ethernet0/0/17
+#
+interface Ethernet0/0/18
+#
+interface Ethernet0/0/19
+#
+interface Ethernet0/0/20
+#
+interface Ethernet0/0/21
+#
+interface Ethernet0/0/22
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99 to 100
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW2  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW2
+#
+vlan batch 10 20 30 99
+#
+stp mode rstp
+stp instance 0 root secondary
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.12 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 30 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 30 99
+#
+interface GigabitEthernet0/0/2
+ eth-trunk 1
+#
+interface GigabitEthernet0/0/3
+ eth-trunk 1
+#
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/5
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/6
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/7
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+#
+interface GigabitEthernet0/0/24
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.2
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW3  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW3
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.13 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk2
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 20 99
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+ eth-trunk 2
+#
+interface GigabitEthernet0/0/24
+ eth-trunk 2
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW4  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW4
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.14 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk2
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 99
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 20 99
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+ eth-trunk 2
+#
+interface GigabitEthernet0/0/24
+ eth-trunk 2
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.12
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW5  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW5
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.15 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/4
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+ eth-trunk 2
+#
+interface GigabitEthernet0/0/24
+ eth-trunk 2
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW6  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW6
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.16 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Eth-Trunk2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+ mode lacp-static
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 30 99
+#
+interface GigabitEthernet0/0/4
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+ eth-trunk 2
+#
+interface GigabitEthernet0/0/24
+ eth-trunk 2
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.12
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW7  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW7
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.17 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/2
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/4
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/5
+#
+interface GigabitEthernet0/0/6
+#
+interface GigabitEthernet0/0/7
+#
+interface GigabitEthernet0/0/8
+#
+interface GigabitEthernet0/0/9
+#
+interface GigabitEthernet0/0/10
+#
+interface GigabitEthernet0/0/11
+#
+interface GigabitEthernet0/0/12
+#
+interface GigabitEthernet0/0/13
+#
+interface GigabitEthernet0/0/14
+#
+interface GigabitEthernet0/0/15
+#
+interface GigabitEthernet0/0/16
+#
+interface GigabitEthernet0/0/17
+#
+interface GigabitEthernet0/0/18
+#
+interface GigabitEthernet0/0/19
+#
+interface GigabitEthernet0/0/20
+#
+interface GigabitEthernet0/0/21
+#
+interface GigabitEthernet0/0/22
+#
+interface GigabitEthernet0/0/23
+#
+interface GigabitEthernet0/0/24
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW8  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW8
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.18 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Ethernet0/0/1
+ port link-type access
+ port default vlan 10
+#
+interface Ethernet0/0/2
+ port link-type access
+ port default vlan 10
+#
+interface Ethernet0/0/3
+#
+interface Ethernet0/0/4
+#
+interface Ethernet0/0/5
+#
+interface Ethernet0/0/6
+#
+interface Ethernet0/0/7
+#
+interface Ethernet0/0/8
+#
+interface Ethernet0/0/9
+#
+interface Ethernet0/0/10
+#
+interface Ethernet0/0/11
+#
+interface Ethernet0/0/12
+#
+interface Ethernet0/0/13
+#
+interface Ethernet0/0/14
+#
+interface Ethernet0/0/15
+#
+interface Ethernet0/0/16
+#
+interface Ethernet0/0/17
+#
+interface Ethernet0/0/18
+#
+interface Ethernet0/0/19
+#
+interface Ethernet0/0/20
+#
+interface Ethernet0/0/21
+#
+interface Ethernet0/0/22
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 20 30 99 101
+#
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 99
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: LSW9  |  Источник: flash.efz → vrpcfg.cfg
+======================================================================
+#
+sysname LSW9
+#
+vlan batch 10 20 30 99
+#
+cluster enable
+ntdp enable
+ndp enable
+#
+drop illegal-mac alarm
+#
+diffserv domain default
+#
+drop-profile default
+#
+aaa 
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default 
+ domain default_admin 
+ local-user admin password simple admin
+ local-user admin service-type http
+#
+interface Vlanif1
+#
+interface Vlanif99
+ ip address 192.168.99.19 255.255.255.0 
+#
+interface MEth0/0/1
+#
+interface Ethernet0/0/1
+ port link-type access
+ port default vlan 10
+#
+interface Ethernet0/0/2
+ port link-type access
+ port default vlan 10
+#
+interface Ethernet0/0/3
+#
+interface Ethernet0/0/4
+#
+interface Ethernet0/0/5
+#
+interface Ethernet0/0/6
+#
+interface Ethernet0/0/7
+#
+interface Ethernet0/0/8
+#
+interface Ethernet0/0/9
+#
+interface Ethernet0/0/10
+#
+interface Ethernet0/0/11
+#
+interface Ethernet0/0/12
+#
+interface Ethernet0/0/13
+#
+interface Ethernet0/0/14
+#
+interface Ethernet0/0/15
+#
+interface Ethernet0/0/16
+#
+interface Ethernet0/0/17
+#
+interface Ethernet0/0/18
+#
+interface Ethernet0/0/19
+#
+interface Ethernet0/0/20
+#
+interface Ethernet0/0/21
+#
+interface Ethernet0/0/22
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 10 99
+#
+interface GigabitEthernet0/0/2
+#
+interface NULL0
+#
+ip route-static 0.0.0.0 0.0.0.0 192.168.99.11
+#
+user-interface con 0
+user-interface vty 0 4
+#
+return 
+
+======================================================================
+  Устройство: Server1  |  Источник: PC.xml
+======================================================================
+<?xml version="1.0" ?>
+<PC>
+  <FrameCfg>
+    <NetCardNode>
+      <domain>0</domain>
+      <eth>54-89-98-39-7B-4B</eth>
+      <ipaddr>100.0.0.1</ipaddr>
+      <ipmask>255.255.255.252</ipmask>
+      <gateway>100.0.0.2</gateway>
+      <ipv6addr>2000::2</ipv6addr>
+      <ipv6gateway>2000::1</ipv6gateway>
+      <ipv4dns>8.8.8.8</ipv4dns>
+      <ipv6dns>3000::1</ipv6dns>
+    </NetCardNode>
+    <Ping>
+      <pingipv4>0.0.0.0</pingipv4>
+      <pingipv6>2000::1</pingipv6>
+      <pingtimes>0</pingtimes>
+    </Ping>
+  </FrameCfg>
+</PC>
+
+======================================================================
